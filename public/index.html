@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3efe6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>PC Health</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wordmark"><span class="led on" id="connLed"></span>PC<span class="dim">/HEALTH</span></div>
+    <div class="header-right">
+      <select id="rangeSelect" class="range">
+        <option value="60">60 sampel</option>
+        <option value="240" selected>240 sampel</option>
+        <option value="100000">semua</option>
+      </select>
+      <span class="clock" id="clock">--:--</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats" id="stats">
+      <div class="stat-card"><div class="label">CPU</div><div class="value" id="cpuValue">--<small>%</small></div></div>
+      <div class="stat-card"><div class="label">RAM</div><div class="value" id="ramValue">--<small>%</small></div></div>
+      <div class="stat-card"><div class="label">Disk C bebas</div><div class="value" id="diskValue">--<small>GB</small></div></div>
+      <div class="stat-card"><div class="label">Sampel</div><div class="value" id="countValue">--</div></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2 class="section-label">Riwayat</h2>
+        <span class="legend"><i class="cpu"></i>CPU <i class="ram"></i>RAM</span>
+      </div>
+      <canvas id="chart" height="260" aria-label="Grafik riwayat CPU dan RAM"></canvas>
+      <p class="empty" id="emptyNote" hidden>Belum ada data. Jalankan <code>logger.ps1</code> untuk mencatat metrik.</p>
+      <p class="hint" id="rangeHint"></p>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

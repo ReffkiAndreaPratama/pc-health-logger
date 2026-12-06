@@ -1,0 +1,10 @@
+# runtime data (recorded metrics)
+data/
+
+# logs
+*.log
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
